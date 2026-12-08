@@ -4,391 +4,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLVQ INSPIRED | Premium Men's Tailoring</title>
-<meta name="description" content="BLVQ INSPIRED — Premium men's tailoring, African traditional wear and bespoke suits.">
+<meta name="description" content="BLVQ INSPIRED — Luxury African menswear, bespoke tailoring and contemporary Nigerian fashion.">
+<title>BLVQ INSPIRED | The African Gentleman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--black:#101010;--dark:#181818;--gold:#c9a45c;--cream:#f5f0e7;--muted:#aaa}
+:root{
+ --black:#10100e;--deep:#171612;--panel:#201e18;
+ --gold:#c8a66a;--gold-light:#e4c991;--ivory:#f3eee4;
+ --muted:#aaa398;--line:rgba(200,166,106,.25);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6}
-h1,h2,h3,.brand{font-family:'Cormorant Garamond',serif}
-a{color:inherit;text-decoration:none}
+body{background:var(--black);color:var(--ivory);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:sticky;top:0;background:#101010f5;z-index:10}
-.brand{font-size:28px;letter-spacing:3px;color:var(--gold);font-weight:700}
-nav{display:flex;gap:25px;align-items:center}
-nav a{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#ddd}
-nav a:hover{color:var(--gold)}
-.gold-btn,.outline-btn{display:inline-block;padding:13px 22px;background:var(--gold);color:#111;border:1px solid var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.outline-btn{background:transparent;color:var(--gold)}
-.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}
-.hero{min-height:620px;display:flex;align-items:center;padding:90px 9%;background:linear-gradient(90deg,#090909 5%,#090909e8 48%,#09090935),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-content{max-width:650px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;text-transform:uppercase;margin-bottom:20px}
-.hero h1{font-size:clamp(48px,7vw,86px);line-height:1.02;font-weight:500;margin-bottom:24px}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#ddd;max-width:490px;margin-bottom:30px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:85px 8%}
-.section-head{text-align:center;margin:0 auto 45px;max-width:650px}
-.section-head h2{font-size:clamp(36px,5vw,52px);font-weight:500;margin-bottom:12px}
-.section-head h2 span{color:var(--gold)}
-.section-head p{color:var(--muted)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about-photo{min-height:420px;background:url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=85') center/cover}
-.about-copy h2{font-size:48px;font-weight:500;margin-bottom:18px}
-.about-copy h2 span{color:var(--gold)}
-.about-copy p{color:#bbb;margin-bottom:18px}
-.collections{background:#151515}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product{background:#202020;border:1px solid #ffffff12;overflow:hidden}
-.product img{width:100%;height:300px;object-fit:cover;display:block;background:#292929}
-.product-info{padding:20px}
-.product-info h3{font-size:25px;color:var(--gold);font-weight:500}
-.product-info p{font-size:13px;color:#aaa;margin:7px 0 15px}
-.product-info button{background:none;border:1px solid var(--gold);color:var(--gold);padding:10px 15px;font-size:11px;text-transform:uppercase}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.service{border:1px solid #ffffff20;padding:30px}
-.service .number{color:var(--gold);font-family:serif;font-size:34px}
-.service h3{font-size:25px;margin:12px 0}
-.service p{font-size:14px;color:#aaa}
-.process{background:#151515}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.step{border-top:1px solid var(--gold);padding-top:20px}
-.step strong{color:var(--gold);font-family:serif;font-size:30px}
-.step h3{font-size:23px;margin:10px 0}
-.step p{color:#aaa;font-size:13px}
-.order-area{background:#201d17}
-.order-form{max-width:750px;margin:auto;background:#151515;padding:35px;border:1px solid #ffffff20}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:16px}
-.field label{display:block;color:var(--gold);font-size:12px;margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;padding:13px;background:#222;border:1px solid #444;color:white;outline:none}
-.field textarea{min-height:100px;resize:vertical}
-.full{grid-column:1/-1}
-.form-note{color:#aaa;font-size:12px;margin:12px 0}
-.reviews{background:#151515}
-.review-card{padding:25px;background:#202020;border:1px solid #ffffff15}
-.review-card p{color:#ddd;font-style:italic}
-.review-card strong{display:block;color:var(--gold);margin-top:15px}
-.contact{text-align:center}
-.contact h2{font-size:48px;margin-bottom:15px}
-.contact p{color:#aaa;margin-bottom:25px}
-footer{padding:35px 8%;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#aaa;font-size:12px}
-footer .brand{font-size:21px}
-.whatsapp{position:fixed;right:22px;bottom:22px;background:#1caa60;color:white;padding:14px 19px;border-radius:30px;font-size:13px;font-weight:700;z-index:20;box-shadow:0 5px 25px #0008}
-.admin-link{opacity:.5;font-size:10px}
-#admin{display:none;background:#eee;color:#222;min-height:100vh;padding:35px 6%}
-#admin h1,#admin h2,#admin h3{color:#222}
-.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-.admin-panel{background:white;padding:22px;margin:18px 0;border:1px solid #ddd;overflow-x:auto}
-.admin-panel input,.admin-panel select{padding:10px;border:1px solid #ccc;margin:5px}
-.admin-panel button{padding:10px 15px;background:#171717;color:#d5b36a;border:0;margin:4px}
-.admin-panel table{width:100%;border-collapse:collapse;min-width:600px}
-.admin-panel td,.admin-panel th{padding:12px;text-align:left;border-bottom:1px solid #ddd;font-size:13px}
-.admin-panel th{color:#98712c}
-.admin-panel input,.admin-panel textarea{max-width:100%}
-.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:#171717;color:white;padding:20px}
-.stat strong{display:block;color:#d5b36a;font-size:27px}
-.hidden{display:none!important}
-@media(max-width:800px){
- nav{display:none;position:absolute;top:82px;left:0;width:100%;background:#151515;padding:25px;flex-direction:column}
- nav.open{display:flex}.menu{display:block}
- .about-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}
- .services-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+img{display:block;width:100%;object-fit:cover}
+.serif{font-family:'Cormorant Garamond',serif}
+.gold{color:var(--gold)}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.section{padding:105px 8%}
+.section-heading{text-align:center;max-width:680px;margin:0 auto 55px}
+.section-heading h2{font:500 clamp(38px,5vw,62px)/1.05 'Cormorant Garamond',serif;margin:15px 0}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.9}
+.gold-button,.dark-button{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:15px 25px;background:var(--gold);color:#15130f;
+ text-transform:uppercase;letter-spacing:1.5px;font-size:10px;
+ font-weight:700;border:1px solid var(--gold);transition:.25s
 }
-@media(max-width:520px){
- header{padding:0 5%}.brand{font-size:22px}
- .hero{min-height:570px;padding:75px 7%}
- section{padding:65px 6%}
- .grid,.services-grid,.steps,.form-grid,.admin-grid{grid-template-columns:1fr}
- .product img{height:270px}
- .order-form{padding:22px}
- .about-copy h2,.contact h2{font-size:39px}
- .full{grid-column:auto}
+.gold-button:hover{background:var(--gold-light);transform:translateY(-2px)}
+.dark-button{background:transparent;color:var(--gold)}
+.dark-button:hover{background:var(--gold);color:#15130f}
+header{
+ position:sticky;top:0;z-index:30;background:rgba(16,16,14,.96);
+ border-bottom:1px solid var(--line);padding:0 7%;
+ min-height:82px;display:flex;align-items:center;justify-content:space-between;
+ backdrop-filter:blur(14px)
+}
+.logo{font:700 27px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold)}
+.logo small{display:block;font:8px 'DM Sans',sans-serif;letter-spacing:5px;color:#bcb3a3;text-align:center;margin-top:-3px}
+nav{display:flex;gap:27px;align-items:center}
+nav a{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#e3ded4}
+nav a:hover{color:var(--gold)}
+.nav-cta{border:1px solid var(--gold);padding:12px 16px;color:var(--gold)}
+.menu-btn{display:none;background:none;border:0;color:var(--gold);font-size:26px}
+.hero{
+ min-height:690px;display:flex;align-items:center;padding:90px 9%;
+ background:
+ linear-gradient(90deg,rgba(9,9,8,.97) 0%,rgba(9,9,8,.82) 42%,rgba(9,9,8,.15) 100%),
+ url('https://images.pexels.com/photos/37283607/pexels-photo-37283607.jpeg?auto=compress&cs=tinysrgb&w=1800') center 30%/cover
+}
+.hero-content{max-width:680px}
+.hero .eyebrow{margin-bottom:25px}
+.hero h1{font:500 clamp(58px,8vw,105px)/.91 'Cormorant Garamond',serif;letter-spacing:-2px;margin-bottom:28px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:470px;color:#d2cabe;font-size:14px;line-height:2;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:65px;color:#b7ac99;font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.intro{background:var(--ivory);color:#25221c}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.intro-image{height:570px;position:relative}
+.intro-image img{height:100%;object-position:center 20%}
+.intro-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #b18c50;z-index:0}
+.intro-image img{position:relative;z-index:1}
+.intro-copy .eyebrow{color:#98713a}
+.intro-copy h2{font:500 clamp(42px,5vw,65px)/1 'Cormorant Garamond',serif;margin:18px 0 24px}
+.intro-copy p{color:#6c6559;font-size:14px;line-height:2;margin-bottom:17px}
+.intro-copy .dark-button{color:#80602f;border-color:#98713a;margin-top:15px}
+.collections{background:var(--deep)}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.collection-card{position:relative;background:#242119;overflow:hidden;min-height:430px}
+.collection-card img{height:430px;transition:transform .7s;filter:brightness(.82)}
+.collection-card:hover img{transform:scale(1.05)}
+.collection-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.collection-caption{position:absolute;z-index:2;bottom:25px;left:25px;right:25px}
+.collection-caption span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light)}
+.collection-caption h3{font:500 35px 'Cormorant Garamond',serif;margin:6px 0}
+.collection-caption button{background:none;border:0;color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:7px}
+.collection-card.wide{grid-column:span 2}
+.collection-card.wide img{object-position:center 25%}
+.fabric-band{background:#242118;padding:75px 8%;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fabric-band h2{font:500 clamp(34px,5vw,58px) 'Cormorant Garamond',serif;margin:15px auto;max-width:850px}
+.fabric-band p{color:#bcb4a6;max-width:620px;margin:auto;font-size:13px;line-height:2}
+.services{background:var(--ivory);color:#211f1a}
+.services .section-heading p{color:#777064}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d6cbb9;border:1px solid #d6cbb9}
+.service-card{background:var(--ivory);padding:35px 30px;min-height:230px}
+.service-number{font:italic 38px 'Cormorant Garamond',serif;color:#a17c43}
+.service-card h3{font:600 27px 'Cormorant Garamond',serif;margin:12px 0}
+.service-card p{font-size:13px;line-height:1.9;color:#746d61}
+.process{background:#151410}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.process-step{border-top:1px solid var(--gold);padding-top:22px}
+.process-step b{font:500 38px 'Cormorant Garamond',serif;color:var(--gold)}
+.process-step h3{font:500 25px 'Cormorant Garamond',serif;margin:10px 0}
+.process-step p{font-size:12px;color:var(--muted);line-height:1.9}
+.order-section{background:#eae2d4;color:#201d17}
+.order-section .section-heading p{color:#71685a}
+.order-box{max-width:850px;margin:auto;background:#f7f3eb;padding:40px;border:1px solid #d2c4ac;box-shadow:0 20px 60px #00000012}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:15px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#77603c;margin-bottom:8px}
+.field input,.field select,.field textarea{
+ width:100%;padding:14px;background:#fff;border:1px solid #d9d0c1;
+ color:#24211c;outline:none;border-radius:0
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#a78145}
+.field textarea{min-height:110px;resize:vertical}
+.form-note{font-size:11px;color:#776f63;line-height:1.8;margin:10px 0 18px}
+.order-box .gold-button{border:0}
+.faq{background:var(--ivory);color:#201d17}
+.faq-wrap{max-width:850px;margin:auto}
+details{padding:22px 0;border-bottom:1px solid #d8cdbb}
+summary{cursor:pointer;font:500 24px 'Cormorant Garamond',serif;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:#98713a}
+details[open] summary:after{content:"−"}
+details p{color:#71695d;font-size:13px;line-height:1.9;padding-top:15px;max-width:700px}
+.contact{
+ padding:100px 8%;text-align:center;
+ background:linear-gradient(#11100ee8,#11100ee8),url('https://images.pexels.com/photos/37263588/pexels-photo-37263588.jpeg?auto=compress&cs=tinysrgb&w=1500') center/cover
+}
+.contact h2{font:500 clamp(42px,6vw,72px) 'Cormorant Garamond',serif;margin:15px 0}
+.contact p{color:#c2b9aa;font-size:13px;margin-bottom:28px}
+footer{padding:35px 8%;background:#0b0b09;display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
+footer p{font-size:11px;color:#aaa398;line-height:2}
+footer .logo{font-size:23px}
+footer .logo small{text-align:left}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:10px;color:#c5bcae}
+.whatsapp{
+ position:fixed;right:22px;bottom:22px;z-index:40;
+ background:#168b51;color:white;padding:15px 20px;border-radius:40px;
+ box-shadow:0 8px 30px #0007;font-size:11px;font-weight:700;letter-spacing:1px
+}
+#adminPage{display:none;min-height:100vh;background:#eeeae2;color:#211f1a;padding:35px 6%}
+#adminPage h1,#adminPage h2{font-family:'Cormorant Garamond',serif}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.admin-box{background:#fff;padding:25px;margin:22px 0;border:1px solid #ddd}
+.admin-box input,.admin-box select{padding:11px;border:1px solid #ccc;margin:5px}
+.admin-box button,.admin-header button{padding:11px 16px;background:#191713;color:#e3c58c;border:0;margin:5px}
+.admin-box table{border-collapse:collapse;width:100%;min-width:650px}
+.admin-box th,.admin-box td{text-align:left;padding:12px;border-bottom:1px solid #ddd;font-size:12px}
+.admin-box th{color:#8b6a36}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.admin-stat{background:#191713;color:#fff;padding:20px}
+.admin-stat strong{display:block;color:#d2b476;font:35px 'Cormorant Garamond',serif}
+.admin-hidden{display:none!important}
+.admin-scroll{overflow-x:auto}
+@media(max-width:850px){
+ nav{display:none;position:absolute;top:82px;left:0;right:0;background:#111;padding:25px;flex-direction:column;align-items:stretch}
+ nav.open{display:flex}.menu-btn{display:block}
+ .intro-grid{gap:40px}.collection-grid{grid-template-columns:1fr 1fr}
+ .collection-card.wide{grid-column:span 2}
+ .process-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:580px){
+ header{padding:0 5%;min-height:72px}.logo{font-size:23px}
+ .hero{min-height:620px;padding:75px 7%;background-position:58% center}
+ .hero h1{font-size:62px}
+ .section{padding:75px 6%}
+ .intro-grid{grid-template-columns:1fr}
+ .intro-image{height:430px;margin-right:12px}
+ .collection-grid,.service-grid,.process-grid,.form-grid,.admin-stats{grid-template-columns:1fr}
+ .collection-card,.collection-card img{height:390px;min-height:390px}
+ .collection-card.wide{grid-column:auto}
+ .field.full{grid-column:auto}
+ .order-box{padding:23px}
+ footer{align-items:flex-start;flex-direction:column}
+ .whatsapp{right:12px;bottom:12px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <div id="publicSite">
 <header>
-<a class="brand" href="#home">BLVQ INSPIRED</a>
-<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-<nav>
-<a href="#home">Home</a><a href="#about">About</a><a href="#collections">Collections</a><a href="#services">Services</a><a href="#order">Order</a><a href="#contact">Contact</a>
-<a href="#admin" onclick="showAdmin(event)">Admin</a>
+<a class="logo" href="#home">BLVQ INSPIRED<small>THE AFRICAN GENTLEMAN</small></a>
+<button class="menu-btn" aria-label="Open navigation" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#story">Our Story</a>
+<a href="#collections">Collections</a>
+<a href="#services">Services</a>
+<a href="#order">Custom Order</a>
+<a href="#contact" class="nav-cta">Contact</a>
 </nav>
 </header>
 
 <main>
 <section class="hero" id="home">
 <div class="hero-content">
-<div class="eyebrow">The Art of Exceptional Dressing</div>
-<h1>Style With <span>Character.</span><br>Made For You.</h1>
-<p>Premium men's tailoring, beautifully crafted African fashion and refined suits. Every stitch tells a story of confidence, quality and individuality.</p>
-<div class="actions">
-<a class="gold-btn" href="#collections">Explore Collections</a>
-<a class="outline-btn" href="#order">Request an Outfit</a>
+<div class="eyebrow">Contemporary African Menswear</div>
+<h1>Presence.<br><span>Purpose.</span><br>Personal Style.</h1>
+<p>Where African heritage meets modern refinement. Discover thoughtfully tailored menswear created for the man who values distinction, craftsmanship and confidence.</p>
+<div class="hero-actions">
+<a class="gold-button" href="#collections">Explore the Collection</a>
+<a class="dark-button" href="#order">Create Your Look</a>
+</div>
+<div class="hero-note">Bespoke tailoring · African elegance · Modern classics</div>
+</div>
+</section>
+
+<section class="section intro" id="story">
+<div class="intro-grid">
+<div class="intro-image">
+<img src="https://images.pexels.com/photos/37335115/pexels-photo-37335115.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Nigerian gentleman in traditional agbada attire">
+</div>
+<div class="intro-copy">
+<div class="eyebrow">The BLVQ Philosophy</div>
+<h2>Rooted in heritage.<br><span class="gold">Defined by detail.</span></h2>
+<p>BLVQ INSPIRED celebrates the modern African gentleman through considered design, confident silhouettes and the art of fine tailoring.</p>
+<p>Our style brings together the richness of Nigerian traditional clothing and the timeless appeal of contemporary menswear. Every outfit begins with your personality, your occasion and your vision.</p>
+<p>From distinguished Agbada to beautifully finished suits, we believe true style is personal.</p>
+<a href="#order" class="dark-button">Discover Your Style</a>
 </div>
 </div>
 </section>
 
-<section id="about">
-<div class="about-grid">
-<div class="about-photo"></div>
-<div class="about-copy">
-<div class="eyebrow">About BLVQ INSPIRED</div>
-<h2>Elegance Is In <span>The Details.</span></h2>
-<p>BLVQ INSPIRED is dedicated to creating distinctive men's clothing that combines excellent craftsmanship with personal style.</p>
-<p>From timeless suits to beautifully tailored African traditional wear, our focus is on thoughtful details, quality finishing and a fit that feels made for you.</p>
-<a class="gold-btn" href="#order">Start Your Request</a>
+<section class="section collections" id="collections">
+<div class="section-heading">
+<div class="eyebrow">The Style Edit</div>
+<h2>Collections with <span class="gold">Character</span></h2>
+<p>Explore a selection of African-inspired menswear and modern tailoring. Choose a direction, then make it your own.</p>
 </div>
+
+<div class="collection-grid">
+<article class="collection-card">
+<img src="https://images.pexels.com/photos/37335115/pexels-photo-37335115.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Man wearing Nigerian agbada">
+<div class="collection-caption"><span>01 / Heritage</span><h3>Agbada</h3><button onclick="chooseStyle('Agbada')">Request this style ↗</button></div>
+</article>
+
+<article class="collection-card">
+<img src="https://images.pexels.com/photos/28589567/pexels-photo-28589567.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Black male model in vibrant contemporary fashion">
+<div class="collection-caption"><span>02 / Expression</span><h3>Ankara & Prints</h3><button onclick="chooseStyle('Ankara & Prints')">Request this style ↗</button></div>
+</article>
+
+<article class="collection-card">
+<img src="https://images.pexels.com/photos/37283607/pexels-photo-37283607.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nigerian man in traditional attire">
+<div class="collection-caption"><span>03 / Modern Native</span><h3>Senator Wear</h3><button onclick="chooseStyle('Senator Wear')">Request this style ↗</button></div>
+</article>
+
+<article class="collection-card wide">
+<img src="https://images.pexels.com/photos/34687894/pexels-photo-34687894.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Afro-Nigerian gentleman wearing a refined navy suit">
+<div class="collection-caption"><span>04 / Modern Classics</span><h3>Signature Suits</h3><button onclick="chooseStyle('Signature Suits')">Request this style ↗</button></div>
+</article>
+
+<article class="collection-card">
+<img src="https://images.pexels.com/photos/36673298/pexels-photo-36673298.jpeg?auto=compress&cs=tinysrgb&w=900" alt="African gentleman in Nigerian traditional outfit">
+<div class="collection-caption"><span>05 / Everyday Elegance</span><h3>Native Two-Piece</h3><button onclick="chooseStyle('Native Two-Piece')">Request this style ↗</button></div>
+</article>
+
+<article class="collection-card">
+<img src="https://images.pexels.com/photos/37263588/pexels-photo-37263588.jpeg?auto=compress&cs=tinysrgb&w=900" alt="African man in a tailored black suit">
+<div class="collection-caption"><span>06 / Personal Design</span><h3>Bespoke Looks</h3><button onclick="chooseStyle('Bespoke Custom Design')">Request this style ↗</button></div>
+</article>
 </div>
 </section>
 
-<section class="collections" id="collections">
-<div class="section-head">
-<div class="eyebrow">Our Fashion</div>
-<h2>Explore Our <span>Collections</span></h2>
-<p>Discover styles for celebrations, special occasions and everyday confidence.</p>
+<section class="fabric-band">
+<div class="eyebrow">Crafted Around You</div>
+<h2>Not simply what you wear.<br><span class="gold">How you arrive.</span></h2>
+<p>Your fabric, your colour, your fit and your occasion. We bring your ideas together in a look that feels unmistakably yours.</p>
+</section>
+
+<section class="section services" id="services">
+<div class="section-heading">
+<div class="eyebrow">The Experience</div>
+<h2>Made with <span class="gold">Intention</span></h2>
+<p>Personal service and thoughtful craftsmanship from your first idea to your finished outfit.</p>
 </div>
-<div class="grid" id="productGrid">
-<article class="product"><img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=800&q=85" alt="Men's formal suit"><div class="product-info"><h3>Classic Suits</h3><p>Refined tailoring for formal occasions and professional style.</p><button onclick="chooseStyle('Classic Suits')">Request this style</button></div></article>
-<article class="product"><img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=85" alt="Men's fashion"><div class="product-info"><h3>Senator Wear</h3><p>Clean, elegant Nigerian traditional styles.</p><button onclick="chooseStyle('Senator Wear')">Request this style</button></div></article>
-<article class="product"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=85" alt="Men's traditional fashion"><div class="product-info"><h3>Agbada</h3><p>Statement traditional outfits with a distinguished finish.</p><button onclick="chooseStyle('Agbada')">Request this style</button></div></article>
-<article class="product"><img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=85" alt="Men's shirt"><div class="product-info"><h3>Ankara Styles</h3><p>Expressive African prints tailored to your taste.</p><button onclick="chooseStyle('Ankara Styles')">Request this style</button></div></article>
-<article class="product"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=85" alt="Men's clothing"><div class="product-info"><h3>Native Two-Piece</h3><p>Modern traditional looks for any occasion.</p><button onclick="chooseStyle('Native Two-Piece')">Request this style</button></div></article>
-<article class="product"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=85" alt="Men's smart casual outfit"><div class="product-info"><h3>Custom Designs</h3><p>Bring your own inspiration and let us create your look.</p><button onclick="chooseStyle('Custom Design')">Request this style</button></div></article>
+<div class="service-grid">
+<div class="service-card"><div class="service-number">01</div><h3>Bespoke Tailoring</h3><p>Custom clothing shaped around your preferences, fit and personal style.</p></div>
+<div class="service-card"><div class="service-number">02</div><h3>African Heritage Wear</h3><p>Agbada, Senator styles, Ankara-inspired designs and contemporary native outfits.</p></div>
+<div class="service-card"><div class="service-number">03</div><h3>Formal & Occasion Wear</h3><p>Distinctive suits and carefully finished looks for celebrations, business and special moments.</p></div>
 </div>
 </section>
 
-<section id="services">
-<div class="section-head"><div class="eyebrow">What We Do</div><h2>Our <span>Services</span></h2><p>Personalised tailoring with attention to every detail.</p></div>
-<div class="services-grid">
-<div class="service"><div class="number">01</div><h3>Bespoke Tailoring</h3><p>Custom-made clothing designed around your preferences and measurements.</p></div>
-<div class="service"><div class="number">02</div><h3>African Traditional Wear</h3><p>Beautifully tailored native outfits, Ankara designs, Senator wear and Agbada.</p></div>
-<div class="service"><div class="number">03</div><h3>Formal & Occasion Wear</h3><p>Distinctive suits and outfits for celebrations, business and special occasions.</p></div>
+<section class="section process">
+<div class="section-heading">
+<div class="eyebrow">Your Journey</div>
+<h2>From Inspiration to <span class="gold">Creation</span></h2>
+<p>A personal process designed to make creating your next outfit simple.</p>
+</div>
+<div class="process-grid">
+<div class="process-step"><b>01</b><h3>Find Your Inspiration</h3><p>Explore our styles or bring a design idea of your own.</p></div>
+<div class="process-step"><b>02</b><h3>Send Your Request</h3><p>Tell us about your outfit, fabric, colour and occasion.</p></div>
+<div class="process-step"><b>03</b><h3>Confirm the Details</h3><p>Discuss measurements, pricing, fittings and timing with the tailor.</p></div>
+<div class="process-step"><b>04</b><h3>Wear Your Story</h3><p>Your outfit is crafted around the look you have chosen.</p></div>
 </div>
 </section>
 
-<section class="process">
-<div class="section-head"><div class="eyebrow">Simple & Personal</div><h2>How It <span>Works</span></h2></div>
-<div class="steps">
-<div class="step"><strong>01</strong><h3>Choose a Style</h3><p>Browse our collections or bring your own design.</p></div>
-<div class="step"><strong>02</strong><h3>Send a Request</h3><p>Tell us about the outfit, fabric, colour and occasion.</p></div>
-<div class="step"><strong>03</strong><h3>Confirm Details</h3><p>We discuss measurements, pricing and timing with you.</p></div>
-<div class="step"><strong>04</strong><h3>Enjoy Your Outfit</h3><p>Your custom outfit is prepared with care.</p></div>
+<section class="section order-section" id="order">
+<div class="section-heading">
+<div class="eyebrow">Begin Your Commission</div>
+<h2>Request a <span class="gold">Custom Outfit</span></h2>
+<p>Share a few details about what you have in mind. The tailor will contact you to discuss your request and confirm the next steps.</p>
 </div>
-</section>
-
-<section class="order-area" id="order">
-<div class="section-head"><div class="eyebrow">Let's Create Something</div><h2>Request Your <span>Outfit</span></h2><p>Send your request. We'll contact you to confirm the details before accepting the order.</p></div>
-<form class="order-form" id="orderForm">
+<form class="order-box" id="orderForm">
 <div class="form-grid">
-<div class="field"><label>Your Name *</label><input name="customer_name" required placeholder="Full name"></div>
-<div class="field"><label>Phone Number *</label><input name="phone" required placeholder="Your WhatsApp number"></div>
-<div class="field"><label>Outfit Style *</label><select name="style" id="styleSelect" required><option value="">Choose a style</option><option>Classic Suits</option><option>Senator Wear</option><option>Agbada</option><option>Ankara Styles</option><option>Native Two-Piece</option><option>Custom Design</option><option>Other</option></select></div>
-<div class="field"><label>Occasion</label><select name="occasion"><option>Everyday</option><option>Wedding</option><option>Birthday</option><option>Traditional ceremony</option><option>Business</option><option>Other</option></select></div>
-<div class="field"><label>Preferred Colour</label><input name="colour" placeholder="e.g. Black, navy, gold"></div>
-<div class="field"><label>Preferred Date</label><input name="preferred_date" type="date"></div>
-<div class="field full"><label>Fabric or Design Details</label><textarea name="details" placeholder="Describe the fabric, design, measurements or any special requests..."></textarea></div>
+<div class="field"><label for="customerName">Full name *</label><input id="customerName" name="customer_name" required placeholder="Your full name"></div>
+<div class="field"><label for="customerPhone">Phone / WhatsApp *</label><input id="customerPhone" name="phone" required placeholder="Your phone number"></div>
+<div class="field"><label for="styleSelect">Style *</label>
+<select id="styleSelect" name="style" required>
+<option value="">Choose a collection</option>
+<option>Agbada</option><option>Ankara & Prints</option><option>Senator Wear</option>
+<option>Signature Suits</option><option>Native Two-Piece</option><option>Bespoke Custom Design</option><option>Other</option>
+</select></div>
+<div class="field"><label for="occasion">Occasion</label>
+<select id="occasion" name="occasion"><option>Everyday wear</option><option>Wedding</option><option>Traditional ceremony</option><option>Birthday</option><option>Business / formal</option><option>Other</option></select></div>
+<div class="field"><label for="colour">Preferred colour</label><input id="colour" name="colour" placeholder="e.g. black, cream, navy"></div>
+<div class="field"><label for="date">Preferred date</label><input id="date" name="preferred_date" type="date"></div>
+<div class="field full"><label for="details">Tell us about your design</label><textarea id="details" name="details" placeholder="Fabric, design inspiration, fitting needs or other details..."></textarea></div>
 </div>
-<p class="form-note">Submitting a request does not automatically confirm an order. The tailor will contact you to agree on the details.</p>
-<button class="gold-btn" type="submit">Submit Request & Continue on WhatsApp</button>
-<p id="orderMessage" class="form-note" aria-live="polite"></p>
+<p class="form-note">Your request is not a confirmed order. The tailor will discuss measurements, final price, payment and delivery arrangements with you.</p>
+<button class="gold-button" type="submit">Send Outfit Request via WhatsApp</button>
+<p id="formMessage" class="form-note" aria-live="polite"></p>
 </form>
 </section>
 
-<section class="reviews">
-<div class="section-head"><div class="eyebrow">The BLVQ Experience</div><h2>Made With <span>Care</span></h2><p>We believe every customer deserves personal attention and quality craftsmanship.</p></div>
-<div class="grid"><div class="review-card"><p>“A great outfit begins with thoughtful design, careful measurements and excellent finishing.”</p><strong>Our Promise</strong></div><div class="review-card"><p>“Your personal style matters. We work with you to bring your ideas to life.”</p><strong>Our Approach</strong></div><div class="review-card"><p>“Quality is in the details — from the first fitting to the final stitch.”</p><strong>Our Standard</strong></div></div>
+<section class="section faq">
+<div class="section-heading">
+<div class="eyebrow">A Few Details</div>
+<h2>Frequently Asked <span class="gold">Questions</span></h2>
+<p>Some helpful information before you make an outfit request.</p>
+</div>
+<div class="faq-wrap">
+<details><summary>Can I request a design that is not in the collection?</summary><p>Yes. Choose Bespoke Custom Design in the request form and describe your idea. You can also share reference pictures with the tailor on WhatsApp.</p></details>
+<details><summary>How do I confirm my order?</summary><p>Submit your request and continue the conversation on WhatsApp. The tailor will discuss the design, measurements, final price and timing with you.</p></details>
+<details><summary>Can I choose my own fabric and colour?</summary><p>Yes. Include your preferred fabric and colour in the request. The tailor can discuss suitable options with you.</p></details>
+<details><summary>How do I get information about pricing?</summary><p>Prices depend on the design, fabric and finishing. Contact the tailor for a quote based on your request.</p></details>
+</div>
 </section>
 
 <section class="contact" id="contact">
-<div class="eyebrow">Get In Touch</div>
-<h2>Let's Make It <span style="color:var(--gold)">Personal.</span></h2>
-<p>Have a design in mind? Contact BLVQ INSPIRED to discuss your next outfit.</p>
-<a class="gold-btn" href="https://wa.me/2348103996303?text=Hello%20BLVQ%20INSPIRED%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Chat With Us on WhatsApp</a>
+<div class="eyebrow">Your Next Look Starts Here</div>
+<h2>Dress with <span class="gold">Distinction.</span></h2>
+<p>Have an idea in mind? Let's bring it to life.</p>
+<a class="gold-button" target="_blank" rel="noopener" href="https://wa.me/2348103996303?text=Hello%20BLVQ%20INSPIRED%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Contact Us on WhatsApp</a>
 </section>
 </main>
 
 <footer>
-<div><div class="brand">BLVQ INSPIRED</div><p>Premium Men's Tailoring</p></div>
-<div><p>WhatsApp: +234 810 399 6303</p><p>© <span id="year"></span> BLVQ INSPIRED. All rights reserved.</p></div>
-<a class="admin-link" href="#admin" onclick="showAdmin(event)">Admin</a>
+<div><a class="logo" href="#home">BLVQ INSPIRED<small>THE AFRICAN GENTLEMAN</small></a></div>
+<div class="footer-links"><a href="#story">Our Story</a><a href="#collections">Collections</a><a href="#order">Custom Order</a><a href="#contact">Contact</a></div>
+<p>WhatsApp: +234 810 399 6303<br>© <span id="year"></span> BLVQ INSPIRED. All rights reserved.</p>
+<a href="#admin" onclick="showAdmin(event)" style="font-size:10px;color:#8d8578">Owner access</a>
 </footer>
-<a class="whatsapp" href="https://wa.me/2348103996303?text=Hello%20BLVQ%20INSPIRED%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp Us</a>
+
+<a class="whatsapp" href="https://wa.me/2348103996303?text=Hello%20BLVQ%20INSPIRED%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp ↗</a>
 </div>
 
-<div id="admin">
-<div class="admin-top"><div><div class="brand">BLVQ INSPIRED</div><h1>Admin Dashboard</h1></div><button onclick="closeAdmin()">Back to Website</button></div>
-<div id="loginPanel" class="admin-panel">
-<h2>Owner Login</h2>
-<p>Sign in with the authorised business owner account.</p>
+<div id="adminPage">
+<div class="admin-header">
+<div><div class="logo">BLVQ INSPIRED</div><h1>Owner Dashboard</h1></div>
+<button onclick="closeAdmin()">Return to Website</button>
+</div>
+
+<div class="admin-box" id="adminLogin">
+<h2>Owner Sign In</h2>
+<p>Private access for the authorised business owner.</p>
 <input id="adminEmail" type="email" placeholder="Owner email">
 <input id="adminPassword" type="password" placeholder="Password">
-<button onclick="adminLogin()">Sign In</button>
-<p id="loginMessage"></p>
+<button onclick="adminSignIn()">Sign In</button>
+<p id="adminMessage"></p>
 </div>
-<div id="dashboard" class="hidden">
-<div class="admin-grid">
-<div class="stat">Total Requests<strong id="totalOrders">0</strong></div>
-<div class="stat">New Requests<strong id="newOrders">0</strong></div>
-<div class="stat">Completed<strong id="doneOrders">0</strong></div>
+
+<div id="adminDashboard" class="admin-hidden">
+<div class="admin-stats">
+<div class="admin-stat">All requests<strong id="totalOrders">0</strong></div>
+<div class="admin-stat">New requests<strong id="newOrders">0</strong></div>
+<div class="admin-stat">Delivered<strong id="deliveredOrders">0</strong></div>
 </div>
-<div class="admin-panel"><h2>Customer Requests</h2><div id="ordersArea">Loading orders...</div></div>
-<div class="admin-panel">
-<h2>Manage Collections</h2>
-<p>Add a design to the website. Use a direct image URL from a photo you have permission to use.</p>
-<input id="newTitle" placeholder="Outfit name">
-<input id="newDescription" placeholder="Short description">
-<input id="newImage" placeholder="Image URL">
-<button onclick="addProduct()">Add Collection Item</button>
-<div id="productsArea"></div>
+<div class="admin-box">
+<h2>Customer Order Requests</h2>
+<p>Review requests and update their progress.</p>
+<div class="admin-scroll" id="ordersArea">No orders loaded.</div>
 </div>
-<button onclick="adminLogout()">Sign Out</button>
+<button onclick="adminSignOut()">Sign Out</button>
 </div>
 </div>
 
 <script>
-const WHATSAPP_NUMBER = "2348103996303";
+const WHATSAPP = "2348103996303";
 
-/* Add your Supabase project URL and anon/public key here after creating the project. */
+/* Connect Supabase after creating your project and database.
+   Do not put a private/service-role key in this website.
+*/
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-
 let db = null;
-if (SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_")) {
+
+if (SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("YOUR_") &&
+    !SUPABASE_ANON_KEY.includes("YOUR_")) {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-function chooseStyle(style) {
-  document.getElementById("styleSelect").value = style;
-  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+function chooseStyle(style){
+ document.getElementById("styleSelect").value=style;
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
 }
 
-function showAdmin(event) {
-  if(event) event.preventDefault();
-  document.getElementById("publicSite").style.display="none";
-  document.getElementById("admin").style.display="block";
-  history.replaceState(null,"", "#admin");
+function showAdmin(event){
+ if(event)event.preventDefault();
+ document.getElementById("publicSite").style.display="none";
+ document.getElementById("adminPage").style.display="block";
+ window.scrollTo(0,0);
 }
-function closeAdmin() {
-  document.getElementById("admin").style.display="none";
-  document.getElementById("publicSite").style.display="block";
-  history.replaceState(null,"", location.pathname);
+function closeAdmin(){
+ document.getElementById("adminPage").style.display="none";
+ document.getElementById("publicSite").style.display="block";
 }
-function requireDatabase() {
-  if(!db) {
-    alert("The secure admin database has not been connected yet. The public website can still be viewed, but online order saving and admin login need Supabase setup.");
-    return false;
-  }
-  return true;
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-document.getElementById("orderForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(this).entries());
-  const message = document.getElementById("orderMessage");
-  data.status = "New request";
-  if(db) {
-    const {error} = await db.from("orders").insert([data]);
-    if(error) {
-      message.textContent = "We couldn't save your request online. Please send it through WhatsApp instead.";
-    } else {
-      message.textContent = "Your request has been received. Please continue on WhatsApp to confirm the details.";
-    }
-  } else {
-    message.textContent = "Please continue on WhatsApp to send your request.";
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(this).entries());
+ const message=document.getElementById("formMessage");
+ const text=[
+  "Hello BLVQ INSPIRED, I would like to request an outfit.",
+  "Name: "+data.customer_name,
+  "Phone: "+data.phone,
+  "Style: "+data.style,
+  "Occasion: "+data.occasion,
+  "Colour: "+(data.colour||"Not specified"),
+  "Preferred date: "+(data.preferred_date||"Not specified"),
+  "Design details: "+(data.details||"Not specified")
+ ].join("\n");
+
+ if(db){
+  const {error}=await db.from("orders").insert([{
+   ...data,status:"New request"
+  }]);
+  if(error){
+   message.textContent="Your WhatsApp message is ready. Online saving is not connected yet.";
+  }else{
+   message.textContent="Your request has also been saved. Continue on WhatsApp to confirm it.";
   }
-  const text = `Hello BLVQ INSPIRED. I would like to request an outfit.%0AName: ${encodeURIComponent(data.customer_name)}%0APhone: ${encodeURIComponent(data.phone)}%0AStyle: ${encodeURIComponent(data.style)}%0AOccasion: ${encodeURIComponent(data.occasion)}%0AColour: ${encodeURIComponent(data.colour || "Not specified")}%0APreferred date: ${encodeURIComponent(data.preferred_date || "Not specified")}%0ADetails: ${encodeURIComponent(data.details || "None")}`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+ }else{
+  message.textContent="Your request is ready. Continue on WhatsApp to send it to the tailor.";
+ }
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank");
 });
 
-async function adminLogin() {
-  if(!requireDatabase()) return;
-  const email=document.getElementById("adminEmail").value;
-  const password=document.getElementById("adminPassword").value;
-  const message=document.getElementById("loginMessage");
-  const {error}=await db.auth.signInWithPassword({email,password});
-  if(error){message.textContent="Login failed. Check your details or account permissions.";return;}
-  const {data:admin}=await db.from("admins").select("user_id").maybeSingle();
-  const {data:{user}}=await db.auth.getUser();
-  if(!admin || admin.user_id!==user.id){
-    await db.auth.signOut();
-    message.textContent="This account is not authorised as an administrator.";
-    return;
-  }
-  document.getElementById("loginPanel").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  loadOrders();
-  loadProducts();
+async function adminSignIn(){
+ const message=document.getElementById("adminMessage");
+ if(!db){
+  message.textContent="The secure dashboard is not connected yet. Supabase setup is required before owner login can work.";
+  return;
+ }
+ const email=document.getElementById("adminEmail").value;
+ const password=document.getElementById("adminPassword").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){message.textContent="Sign in failed. Check your owner login details.";return;}
+
+ const {data:{user}}=await db.auth.getUser();
+ const {data:admin,error:adminError}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
+
+ if(adminError || !admin){
+  await db.auth.signOut();
+  message.textContent="This account is not authorised for owner access.";
+  return;
+ }
+ document.getElementById("adminLogin").classList.add("admin-hidden");
+ document.getElementById("adminDashboard").classList.remove("admin-hidden");
+ loadOrders();
 }
 
-async function adminLogout() {
-  if(db) await db.auth.signOut();
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("loginPanel").classList.remove("hidden");
+async function loadOrders(){
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ if(error){document.getElementById("ordersArea").textContent="Could not load orders.";return;}
+ const orders=data||[];
+ document.getElementById("totalOrders").textContent=orders.length;
+ document.getElementById("newOrders").textContent=orders.filter(o=>o.status==="New request").length;
+ document.getElementById("deliveredOrders").textContent=orders.filter(o=>o.status==="Delivered").length;
+ if(!orders.length){document.getElementById("ordersArea").textContent="No customer requests yet.";return;}
+ const statuses=["New request","Awaiting confirmation","Confirmed","In progress","Ready for collection","Delivered","Cancelled"];
+ document.getElementById("ordersArea").innerHTML=
+ `<table><thead><tr><th>Customer</th><th>Phone</th><th>Style</th><th>Details</th><th>Status</th><th>Update</th></tr></thead><tbody>`+
+ orders.map(o=>`<tr>
+ <td>${safe(o.customer_name)}</td><td>${safe(o.phone)}</td>
+ <td>${safe(o.style)}</td><td>${safe(o.details||"")}</td>
+ <td>${safe(o.status)}</td><td>
+ <select id="status-${safe(o.id)}">${statuses.map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>
+ <button onclick="updateOrder('${safe(o.id)}')">Save</button></td></tr>`).join("")+
+ `</tbody></table>`;
 }
 
-async function loadOrders() {
-  const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
-  if(error){document.getElementById("ordersArea").textContent="Could not load orders.";return;}
-  const orders=data||[];
-  document.getElementById("totalOrders").textContent=orders.length;
-  document.getElementById("newOrders").textContent=orders.filter(o=>o.status==="New request").length;
-  document.getElementById("doneOrders").textContent=orders.filter(o=>o.status==="Delivered").length;
-  if(!orders.length){document.getElementById("ordersArea").textContent="No customer requests yet.";return;}
-  document.getElementById("ordersArea").innerHTML=`<table><thead><tr><th>Customer</th><th>Phone</th><th>Style</th><th>Details</th><th>Status</th><th>Update</th></tr></thead><tbody>${orders.map(o=>`<tr><td>${safe(o.customer_name)}</td><td>${safe(o.phone)}</td><td>${safe(o.style)}</td><td>${safe(o.details||"")}</td><td>${safe(o.status)}</td><td><select id="status-${o.id}">${["New request","Awaiting confirmation","Confirmed","In progress","Ready for collection","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button onclick="updateOrder('${o.id}')">Save</button></td></tr>`).join("")}</tbody></table>`;
+async function updateOrder(id){
+ const status=document.getElementById("status-"+id).value;
+ const {error}=await db.from("orders").update({status}).eq("id",id);
+ if(error)alert("Could not update the order.");
+ else loadOrders();
 }
 
-async function updateOrder(id) {
-  const status=document.getElementById("status-"+id).value;
-  const {error}=await db.from("orders").update({status}).eq("id",id);
-  if(error) alert("Could not update this order.");
-  else loadOrders();
+async function adminSignOut(){
+ if(db)await db.auth.signOut();
+ document.getElementById("adminDashboard").classList.add("admin-hidden");
+ document.getElementById("adminLogin").classList.remove("admin-hidden");
 }
-
-async function loadProducts() {
-  const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
-  const area=document.getElementById("productsArea");
-  if(error){area.textContent="Could not load collections.";return;}
-  if(!data.length){area.textContent="No additional collection items yet.";return;}
-  area.innerHTML=data.map(p=>`<p>${safe(p.title)} — <button onclick="deleteProduct('${p.id}')">Remove</button></p>`).join("");
-}
-
-async function addProduct() {
-  const title=document.getElementById("newTitle").value.trim();
-  const description=document.getElementById("newDescription").value.trim();
-  const image_url=document.getElementById("newImage").value.trim();
-  if(!title || !image_url){alert("Enter an outfit name and image URL.");return;}
-  const {error}=await db.from("products").insert([{title,description,image_url,active:true}]);
-  if(error){alert("Could not add this collection item.");return;}
-  document.getElementById("newTitle").value="";
-  document.getElementById("newDescription").value="";
-  document.getElementById("newImage").value="";
-  loadProducts();
-}
-
-async function deleteProduct(id) {
-  if(!confirm("Remove this collection item?"))return;
-  const {error}=await db.from("products").delete().eq("id",id);
-  if(error)alert("Could not remove item.");
-  else loadProducts();
-}
-
-function safe(value) {
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-if(location.hash==="#admin") showAdmin();
 </script>
 </body>
 </html>
