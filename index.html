@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Tailors | Bespoke Men's Fashion</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#101010;color:#f5f0e8;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;background:#080808;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:bold;color:#d5b16c;letter-spacing:2px}
+nav a{color:#eee;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#d5b16c}
+.hero{min-height:85vh;background:linear-gradient(90deg,#080808e8,#08080866),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;padding:8%}
+.hero-content{max-width:650px}
+.tag{color:#d5b16c;letter-spacing:4px;font-size:13px}
+h1{font-size:clamp(40px,7vw,78px);line-height:1.1;margin:20px 0}
+h1 span{color:#d5b16c}
+p{color:#c5c1ba}
+.btn{display:inline-block;padding:15px 28px;background:#c9a45c;color:#111;text-decoration:none;font-weight:bold;margin-top:25px;border-radius:2px}
+.btn:hover{background:#f0d18e}
+section{padding:85px 8%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:36px;margin-bottom:10px}
+.section-title span{color:#d5b16c}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about img{width:100%;height:420px;object-fit:cover}
+.about h2{font-size:36px;margin-bottom:20px}
+.services{background:#181818}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:#222;padding:28px;border:1px solid #333}
+.card h3{color:#d5b16c;margin-bottom:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery img{width:100%;height:330px;object-fit:cover;transition:.3s}
+.gallery img:hover{transform:scale(1.02)}
+.contact{text-align:center;background:#1b1b1b}
+.contact h2{font-size:38px;margin-bottom:15px}
+footer{text-align:center;padding:25px;background:#080808;color:#aaa;font-size:13px}
+@media(max-width:750px){
+header{flex-direction:column;gap:15px}
+nav a{margin:0 8px;font-size:12px}
+.hero{min-height:70vh}
+.about,.grid,.gallery{grid-template-columns:1fr}
+section{padding:60px 6%}
+.gallery img{height:350px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PRESTIGE TAILORS</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">MADE TO MEASURE. MADE FOR YOU.</div>
+<h1>Style That Defines <span>Your Presence.</span></h1>
+<p>Premium men's tailoring, perfectly crafted suits and timeless fashion designed around your personality.</p>
+<a class="btn" href="https://wa.me/234XXXXXXXXXX?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20tailoring%20services" target="_blank">BOOK YOUR FITTING ↗</a>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=900&q=85" alt="Elegant men's fashion">
+<div>
+<div class="tag">OUR CRAFT. YOUR STYLE.</div>
+<h2>Confidence Begins With <span>Your Fit.</span></h2>
+<p>We believe every man deserves clothing that reflects his confidence, character and individuality.</p>
+<br>
+<p>From carefully measured bespoke suits to elegant traditional outfits, every piece is created with attention to detail, quality craftsmanship and a passion for exceptional style.</p>
+<a class="btn" href="#services">EXPLORE OUR SERVICES</a>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="section-title">
+<div class="tag">WHAT WE DO</div>
+<h2>Our <span>Tailoring Services</span></h2>
+<p>Exceptional craftsmanship for every occasion.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Bespoke Suits</h3><p>Custom-made suits designed around your measurements, personality and preferred style.</p></div>
+<div class="card"><h3>Traditional Wear</h3><p>Elegant native outfits tailored for celebrations, special events and everyday sophistication.</p></div>
+<div class="card"><h3>Wedding & Occasion Wear</h3><p>Distinctive outfits for weddings, celebrations and moments that deserve something special.</p></div>
+<div class="card"><h3>Corporate Fashion</h3><p>Professional clothing designed to make a lasting impression in every business setting.</p></div>
+<div class="card"><h3>Shirts & Trousers</h3><p>Custom-fitted essentials combining comfort, quality and timeless style.</p></div>
+<div class="card"><h3>Alterations & Fittings</h3><p>Refining your existing outfits for a better fit and a more polished appearance.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="section-title">
+<div class="tag">THE STYLE COLLECTION</div>
+<h2>Crafted With <span>Distinction</span></h2>
+<p>Discover inspiration for your next outfit.</p>
+</div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" alt="Men's clothing">
+<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="Classic suit">
+<img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=700&q=85" alt="Elegant fashion">
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="tag">LET'S CREATE YOUR NEXT LOOK</div>
+<h2>Wear Your <span style="color:#d5b16c">Confidence.</span></h2>
+<p>Ready for a new outfit? Contact us to discuss your style, measurements and fitting.</p>
+<a class="btn" href="https://wa.me/234XXXXXXXXXX?text=Hello%2C%20I%20would%20like%20to%20book%20a%20tailoring%20appointment" target="_blank">CHAT WITH US ON WHATSAPP ↗</a>
+</section>
+
+<footer>
+© 2026 Prestige Tailors. All Rights Reserved.
+<br>Craftsmanship. Elegance. Excellence.
+</footer>
+
+</body>
+</html>
